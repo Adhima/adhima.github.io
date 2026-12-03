@@ -8,6 +8,32 @@
 
 (function() {
   "use strict";
+  const headerSocialLinks = document.querySelector('.header-social-links');
+  if (headerSocialLinks) {
+    const themeToggle = document.createElement('button');
+    const themeIcon = document.createElement('i');
+    themeToggle.type = 'button';
+    themeToggle.className = 'theme-toggle';
+    themeToggle.appendChild(themeIcon);
+
+    function applyTheme(theme) {
+      const isLight = theme === 'light';
+      document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+      themeIcon.className = isLight ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+      themeToggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} mode`);
+      themeToggle.setAttribute('title', `Switch to ${isLight ? 'dark' : 'light'} mode`);
+      themeToggle.setAttribute('aria-pressed', String(!isLight));
+    }
+
+    applyTheme(localStorage.getItem('folioone-theme') === 'light' ? 'light' : 'dark');
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('folioone-theme', nextTheme);
+      applyTheme(nextTheme);
+    });
+    headerSocialLinks.appendChild(themeToggle);
+  }
+
 
   /**
    * Apply .scrolled class to the body as the page is scrolled down

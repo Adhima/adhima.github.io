@@ -2,7 +2,40 @@
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
 <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 <!------ Include the above in your HEAD tag ---------->
+<link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body {
+        min-height: 100vh;
+        background: #101a20;
+        color: #e7f2f7;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    .error-template h1,
+    .error-template h2 {
+        color: inherit;
+    }
+    .theme-toggle {
+        position: fixed;
+        top: 18px;
+        right: 20px;
+        z-index: 1000;
+        width: 40px;
+        height: 40px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+    }
+    :root[data-theme="light"] body {
+        background: #f4f7f8;
+        color: #26363e;
+    }
+</style>
 
+<button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="true">
+    <i class="bi bi-sun-fill" aria-hidden="true"></i>
+</button>
 <div class="container">
     <div class="row">
         <div class="col-md-6">
@@ -40,3 +73,28 @@
         </div>
     </div>
 </div>
+
+<script>
+    (() => {
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        function applyTheme(theme) {
+            const isLight = theme === 'light';
+            document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+            document.body.style.backgroundColor = isLight ? '#f4f7f8' : '#101a20';
+            document.body.style.color = isLight ? '#26363e' : '#e7f2f7';
+            themeIcon.className = isLight ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+            themeToggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} mode`);
+            themeToggle.setAttribute('title', `Switch to ${isLight ? 'dark' : 'light'} mode`);
+            themeToggle.setAttribute('aria-pressed', String(!isLight));
+        }
+
+        applyTheme(localStorage.getItem('folioone-theme') === 'light' ? 'light' : 'dark');
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('folioone-theme', nextTheme);
+            applyTheme(nextTheme);
+        });
+    })();
+</script>
