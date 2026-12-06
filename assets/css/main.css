@@ -2844,6 +2844,10 @@ section,
     width: 100%;
     text-align: center;
   }
+
+  .portfolio-details .cta-buttons .btn-next-project {
+    justify-content: center;
+  }
 }
 
 /*--------------------------------------------------------------
@@ -2969,6 +2973,15 @@ section,
   font-size: 1.25rem;
   margin-bottom: 0.5rem;
   font-weight: 700;
+}
+
+:root[data-theme="light"] .contact .info-box h3,
+:root[data-theme="light"] .contact .info-item .content h4 {
+  color: var(--heading-color);
+}
+
+:root[data-theme="light"] .contact .info-item .icon-box {
+  background-color: var(--accent-color);
 }
 
 .contact .info-item .content p {
